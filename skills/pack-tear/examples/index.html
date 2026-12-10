@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack Tear</title>
+<link rel="stylesheet" href="../assets/pack-tear.css">
+<style>
+:root{--bg:#f5f4f8;--fg:#17151f;--muted:#6b6880;--line:rgba(23,21,31,.1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:720px;margin:0 auto;padding:28px 16px 40px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;font-weight:600;margin:0}
+.top span{font-size:13px;color:var(--muted)}
+.stage{position:relative;height:580px;margin-top:16px;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.ctrl{margin-top:16px;display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>span{font-size:13px;color:var(--muted);width:48px;flex:none}
+.chip{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.btn{height:36px;padding:0 16px;border-radius:10px;border:0;background:var(--fg);color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:14px}
+@media (max-width:480px){.stage{height:560px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><h1>Pack Tear</h1><span>UINice Design Skill · Motion · Pro</span></div>
+  <div class="stage" id="stage"></div>
+  <div class="ctrl">
+    <div class="row"><span>Rarity</span><button class="chip" data-r="N">N</button><button class="chip" data-r="R">R</button><button class="chip" data-r="SR">SR</button><button class="chip on" data-r="SSR">SSR</button><button class="chip" data-r="UR">UR</button></div>
+    <div class="row"><span></span><button class="btn" id="resetBtn">Open Another</button></div>
+  </div>
+  <p class="note">Click the pack to auto-tear, or drag across the top seal to tear it open manually. Rarity controls the seam light beams, reveal animation, card frame, and holographic intensity: N and R pop in, SR spins once, and SSR and UR flash white before blooming in. Move the pointer over the revealed card to inspect the foil glare, and click the card to flip it over. The pack renders in live WebGL and falls back to a 2D image when WebGL is unavailable.</p>
+</div>
+<script src="../assets/pack-tear.js"></script>
+<script>
+const stage = document.getElementById('stage');
+const chips = Array.from(document.querySelectorAll('[data-r]'));
+const resetBtn = document.getElementById('resetBtn');
+
+let rarity = 'SSR';
+let instance = null;
+
+function mount() {
+  if (instance) instance.destroy();
+  instance = PackTear.createPackTear(stage, { rarity });
+}
+
+mount();
+
+resetBtn.addEventListener('click', () => {
+  if (instance) instance.reset();
+});
+
+chips.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    rarity = btn.dataset.r;
+    chips.forEach((o) => o.classList.toggle('on', o === btn));
+    mount();
+  });
+});
+</script>
+</body>
+</html>

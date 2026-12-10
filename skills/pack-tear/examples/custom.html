@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack Tear · Custom Emerald Theme</title>
+<link rel="stylesheet" href="../assets/pack-tear.css">
+<style>
+:root{--bg:#f2f7f6;--fg:#0c2220;--muted:#4d6b68;--line:rgba(12,34,32,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:720px;margin:0 auto;padding:28px 16px 40px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;font-weight:600;margin:0}
+.top span{font-size:13px;color:var(--muted)}
+.stage{position:relative;height:580px;margin-top:16px;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.ctrl{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{height:36px;padding:0 16px;border-radius:10px;border:0;background:#0f766e;color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 2px 0 rgba(4,47,46,.3)}
+.status{font:500 12.5px Menlo,monospace;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:14px}
+@media (max-width:480px){.stage{height:560px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><h1>Emerald Drop · Custom Pack</h1><span>Custom Palette &amp; Card Content</span></div>
+  <div class="stage" id="stage"></div>
+  <div class="ctrl">
+    <button class="btn" id="resetBtn">Reset Pack</button>
+    <span class="status" id="status">Status: sealed</span>
+  </div>
+  <p class="note">Custom configuration example: switches the primary palette to Emerald Teal (#14b8a6 / #0f766e / #042f2e), replaces pack copy and serial number, supplies custom card metadata, and listens to the onOpen callback.</p>
+</div>
+<script src="../assets/pack-tear.js"></script>
+<script>
+const stage = document.getElementById('stage');
+const resetBtn = document.getElementById('resetBtn');
+const statusEl = document.getElementById('status');
+
+const tear = PackTear.createPackTear(stage, {
+  pack: {
+    title: 'Emerald Drop',
+    subtitle: '3 rewards inside · Season 02',
+    serial: 'No. 0042 / 1000',
+    badge: 'S02',
+    tearHint: 'SLIDE TO OPEN ▸',
+    sideText: 'SEASON 02 · EMERALD EDITION',
+    ringText: '· EMERALD EDITION · SEASON 02 · DROP ',
+    backTitle: 'Emerald Drop',
+    backSubtitle: 'Limited Season 02 · Collect all 24',
+  },
+  palette: {
+    primary: '#14b8a6',
+    secondary: '#0f766e',
+    dark: '#042f2e',
+  },
+  rarity: 'SSR',
+  card: {
+    title: 'Tidal Prism',
+    description: 'Refracts crisp cyan highlights across dark surfaces with zero jank.',
+    quote: '"Clarity is speed made visible."',
+    rarity: 'EPIC',
+    rarityLabel: 'Season 02 Exclusive · 5% Drop',
+    stars: '★★★★',
+    typeLeft: 'Shader Relic · Surface',
+    typeRight: '◆ Teal',
+    stats: [
+      { label: 'DEPTH', value: 94 },
+      { label: 'CRISP', value: 91 },
+      { label: 'PACE', value: 86 },
+    ],
+    footer: 'No. 14 / 24 · Season 02',
+    backSymbol: '◈',
+    backLabel: 'EMERALD EDITION',
+  },
+  text: {
+    idle: 'Drag right across the top seal to open',
+    opened: 'Move pointer for glare · Click card to flip',
+  },
+  onOpen: (detail) => {
+    statusEl.textContent = `Opened: ${detail.card.title} (${detail.rarity}) · webgl=${detail.webgl}`;
+  },
+});
+
+resetBtn.addEventListener('click', () => {
+  tear.reset();
+  statusEl.textContent = 'Status: sealed';
+});
+</script>
+</body>
+</html>
